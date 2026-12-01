@@ -144,7 +144,9 @@ export const MERCHANTS: Record<string, string[]> = {
     'tsui wah', 'uber eat', 'uber eats', 'ubereats', 'udon', 'v and b', 'vandb', 'vapiano', 'vips',
     'waffle house', 'wagamama', 'wagas', 'wahaca', 'waimai', 'wasabi', 'weinstube', 'wendy s', 'wendys',
     'wetherspoon', 'wetherspoons', 'whataburger', 'wine bar', 'wingstop', 'wolt', 'xiaolongkan', 'xibei',
-    'ya kun', 'yakitori', 'yo sushi', 'yogiyo', 'yonghe', 'yonghe king', 'yose', 'yoshinoya', 'zizzi'
+    'ya kun', 'yakitori', 'yo sushi', 'yogiyo', 'yonghe', 'yonghe king', 'yose', 'yoshinoya', 'zizzi',
+    // Bank abbreviations and chains seen truncated on card lines ("REST PANDA CANTINA", "AREAS NICE").
+    'areas', 'moom mam', 'pho', 'rest', 'wok'
   ],
   transports: [
     '99pop', 'addison lee', 'agip', 'airport rail link', 'alicorne', 'alize recharge', 'allego', 'allocab',
@@ -216,7 +218,8 @@ export const MERCHANTS: Record<string, string[]> = {
     'vaporetto', 'vasttrafik', 'vcub', 'velhop', 'velib', 'velib metropole', 'velo', 'velov', 'via verde',
     'vinci autoroutes', 'vinci park', 'virtuo', 'vitalis poitiers', 'vlille', 'vroomly', 'vulco', 'vulog',
     'wallbox', 'waymo', 'wiener linien', 'wingz', 'wmata', 'wuhan metro', 'xanh sm', 'yandex go', 'yandex taxi',
-    'yango', 'yego scooter', 'yespark', 'yulu', 'zenpark', 'zipcar', 'zity', 'ztm warszawa', 'zunder'
+    'yango', 'yego scooter', 'yespark', 'yulu', 'zenpark', 'zipcar', 'zity', 'ztm warszawa', 'zunder',
+    'pony sa', 'voi fr', 'voi technology'
   ],
   voyages: [
     '12306', 'abritel', 'ac hotels', 'accor', 'accorhotels', 'aegean airlines', 'aelia', 'aer lingus', 'aeroflot',
@@ -340,7 +343,9 @@ export const MERCHANTS: Record<string, string[]> = {
     'vans', 'variety store', 'variety stores', 'varietystores', 'veepee', 'vente privee', 'vero moda',
     'vertbaudet', 'vestiaire collective', 'vetements', 'vincom', 'vinted', 'vip com', 'vipshop', 'walmart',
     'waterstones', 'wayfair', 'weekday', 'weldom', 'west elm', 'westwing', 'wish', 'xianyu', 'xiaomi', 'xxxlutz',
-    'yamada denki', 'yodobashi', 'yves rocher', 'zadig et voltaire', 'zaful', 'zalando', 'zara'
+    'yamada denki', 'yodobashi', 'yves rocher', 'zadig et voltaire', 'zaful', 'zalando', 'zara',
+    // Bank labels split "D'OR" into "d or" and drop the apostrophe in "De'Longhi".
+    'bhv', 'de longhi', 'delonghi', 'footshop', 'histoire d or', 'tennis point', 'tiktok shop'
   ],
   loisirs: [
     'accor arena', 'accrobranche', 'activision', 'aeon cinema', 'aikido', 'amusement park', 'aquaboulevard',
@@ -387,7 +392,8 @@ export const MERCHANTS: Record<string, string[]> = {
     'tokyo disney', 'toni and guy', 'tour eiffel', 'trampoline park', 'tricot', 'twitch', 'ubisoft', 'ugc',
     'unibet', 'universal beijing', 'universal studios', 'urban soccer', 'urbansoccer', 'valorant', 'velodrome',
     'vertical art escalade', 'volley', 'vulcania', 'walibi', 'wanda cinema', 'weezevent', 'wellness',
-    'wellness sport club', 'winamax', 'xbox', 'xi an city wa', 'yoga', 'zebet', 'zeturf', 'zoo de beauval'
+    'wellness sport club', 'winamax', 'xbox', 'xi an city wa', 'yoga', 'zebet', 'zeturf', 'zoo de beauval',
+    'tchip'
   ],
   abonnements: [
     '1password', 'adobe', 'airtable', 'alternatives economiques', 'amazon music', 'amazon prime',
@@ -469,7 +475,9 @@ export const MERCHANTS: Record<string, string[]> = {
     'orthodontiste', 'orthophoniste', 'osteo', 'osteopathe', 'pediatre', 'pharma st joseph', 'pharmacie',
     'pharmacies', 'pharmacy', 'podologue', 'pro btp mutuelle', 'psychiatre', 'psychologue', 'psychotherapeute',
     'qare', 'radiologie', 'sage femme', 'santeclair', 'securite sociale', 'sophrologue', 'sundrug', 'synlab',
-    'tsuruha', 'uniprevoyance', 'urgences', 'watsons', 'welcia'
+    'tsuruha', 'uniprevoyance', 'urgences', 'watsons', 'welcia',
+    // Pharmacy and doctor abbreviations on card lines ("PHCIE CTRE CROIS", "DR REMY CHATOU"); "dr martens" still wins.
+    'dr', 'phcie', 'phie'
   ],
   impots: [
     'agencia tributaria', 'amende', 'amende forfaitaire', 'amende radar', 'amendes', 'amendes gouv',
