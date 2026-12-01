@@ -146,7 +146,7 @@ export const MERCHANTS: Record<string, string[]> = {
     'wetherspoon', 'wetherspoons', 'whataburger', 'wine bar', 'wingstop', 'wolt', 'xiaolongkan', 'xibei',
     'ya kun', 'yakitori', 'yo sushi', 'yogiyo', 'yonghe', 'yonghe king', 'yose', 'yoshinoya', 'zizzi',
     // Bank abbreviations and chains seen truncated on card lines ("REST PANDA CANTINA", "AREAS NICE").
-    'areas', 'moom mam', 'pho', 'rest', 'wok'
+    'areas', 'pho', 'rest', 'wok'
   ],
   transports: [
     '99pop', 'addison lee', 'agip', 'airport rail link', 'alicorne', 'alize recharge', 'allego', 'allocab',
