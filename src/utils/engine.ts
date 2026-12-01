@@ -23,9 +23,12 @@ export interface Classification {
 /** Payment rails that prefix the real merchant: "ALP*Family Mart", "SumUp *Atrois", "PAYPAL *NETFLIX". */
 const RAIL = /^(?:alp|alipay|weixin|wechat|wxp|wx|kpay|ant|mp+|bkg|paypal|pp|sumup|sum up|sq|zettle|izettle|stripe|nyx|lyf|sp|tst|mollie|payplug|ccv|viva|dojo|hipay|adyen|google|apple pay|gpay)\s*\*\s*/i;
 
-/** Lowercase, accent-free, punctuation as spaces; camelCase split ("OtherRetail" → "other retail"). */
+/**
+ * Lowercase, accent-free, punctuation as spaces; camelCase split ("OtherRetail" → "other retail");
+ * store numbers glued to the name split off ("MONOPRIX2360" → "monoprix 2360").
+ */
 export function tokens(text: string, splitCamel = true): string[] {
-  const spaced = splitCamel ? text.replace(/([a-z])([A-Z])/g, '$1 $2') : text;
+  const spaced = (splitCamel ? text.replace(/([a-z])([A-Z])/g, '$1 $2') : text).replace(/([a-zA-Z]{3,})(\d)/g, '$1 $2');
   return spaced
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
@@ -151,12 +154,13 @@ const STEMS: [string, string][] = [
 
 /** Prefixes of trade words, matched at the start of any word. */
 const ROOTS: [string, string][] = [
-  ['pharma', 'sante'], ['parapharm', 'sante'], ['optic', 'sante'], ['dentair', 'sante'],
+  ['pharma', 'sante'], ['parapharm', 'sante'], ['optic', 'sante'], ['dentair', 'sante'], ['dentist', 'sante'], ['dermato', 'sante'],
   ['boulang', 'alimentation'], ['patiss', 'alimentation'], ['boucher', 'alimentation'], ['fromag', 'alimentation'], ['primeur', 'alimentation'],
   ['epicer', 'alimentation'], ['supermerc', 'alimentation'], ['panader', 'alimentation'], ['carnicer', 'alimentation'], ['fruter', 'alimentation'],
   ['restau', 'restaurants'], ['pizz', 'restaurants'], ['sushi', 'restaurants'], ['burger', 'restaurants'], ['kebab', 'restaurants'],
   ['brasser', 'restaurants'], ['bistro', 'restaurants'], ['creper', 'restaurants'], ['trattor', 'restaurants'], ['taqueri', 'restaurants'],
   ['cervecer', 'restaurants'], ['cafeter', 'restaurants'], ['brunch', 'restaurants'], ['ramen', 'restaurants'], ['noodle', 'restaurants'],
+  ['cantin', 'restaurants'], ['pasta', 'restaurants'], ['piadin', 'restaurants'],
   ['hostal', 'voyages'], ['hotel', 'voyages'], ['camping', 'voyages'],
   ['librair', 'shopping'], ['llibrer', 'shopping'], ['librer', 'shopping'], ['papeter', 'shopping'], ['bijout', 'shopping'], ['fleuris', 'shopping'],
   ['coiff', 'loisirs'], ['barber', 'loisirs'], ['cinem', 'loisirs'], ['fitness', 'loisirs'], ['escalad', 'loisirs'], ['climbing', 'loisirs'],
@@ -209,7 +213,11 @@ export function ruleMatcher(pattern: string, isRegex = false): ((text: string) =
 
 const INTERNAL = /virement interne|intercompte|compte a compte|vers livret|de livret|vers ldd|vers pel|vers cel|epargne mensuelle/i;
 const SALARY = /salaire|\bpaie\b|remuneration|traitement|\bprime\b|indemnit|pole emploi|france travail|retraite|pension/i;
-const PERSON = /\b(m|mme|mlle|mr|monsieur|madame|mademoiselle|m ou mme)\b\.?\s+[a-z]|wero|lydia|paylib|vir inst|vir sepa/i;
+/**
+ * A person: an honorific before a name, or a person-to-person app. "VIR INST" / "VIR SEPA" are only the rail:
+ * employers pay salaries by instant transfer too ("VIR INST de GRANIT - 09/2026").
+ */
+const PERSON = /\b(m|mme|mlle|mle|mr|monsieur|madame|mademoiselle|m ou mme)\b\.?\s+[a-z]|wero|lydia|paylib/i;
 const COMPANY = /\b(sas|sarl|sa|eurl|sasu|sci|gie|ltd|gmbh|inc|llc)\b/i;
 
 /** Bank fee wording, wherever it sits in the line ("Prélèvement - FRAIS IRREG.ET INCIDENTS"). */
